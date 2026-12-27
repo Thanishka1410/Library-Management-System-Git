@@ -56,18 +56,40 @@ def display_books():
         print(book)
 
 
-# 3. Search book by ID
+# 3. Search books by title or author
 def search_book():
     books = load_books()
-    book_id = input("Enter Book ID to search: ")
+
+    if not books:
+        print("No books available.")
+        return
+
+    search_text = input("Enter book title or author name: ").strip().lower()
+
+    if not search_text:
+        print("Please enter a search term!")
+        return
+
+    matching_books = []
 
     for book in books:
-        if book["id"] == book_id:
-            print("Book found:", book)
-            return
+        title = book.get("title", "").lower()
+        author = book.get("author", "").lower()
 
-    print("Book not found!")
+        if search_text in title or search_text in author:
+            matching_books.append(book)
 
+    if matching_books:
+        print("\nMatching books found:")
+
+        for book in matching_books:
+            print("-------------------------")
+            print("Book ID:", book["id"])
+            print("Title:", book["title"])
+            print("Author:", book["author"])
+            print("Available:", book["available"])
+    else:
+        print("No books found matching your search!")
 
 # 4. Update book details
 def update_book():
